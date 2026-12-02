@@ -156,7 +156,7 @@ export default function App() {
       </div>
     </motion.header>
     <div className="paper-scene"><Canvas shadows dpr={[1,1.6]} camera={{position:[0,4.6,13],fov:38}} gl={{antialias:true,alpha:false}}>
-      <color attach="background" args={["#171c1a"]}/><fog attach="fog" args={["#171c1a",30,78]}/><ambientLight intensity={1.5}/><directionalLight castShadow position={[-5,9,7]} intensity={2.2} shadow-mapSize={[2048,2048]}/>
+      <color attach="background" args={["#0d1b12"]}/><fog attach="fog" args={["#0d1b12",30,78]}/><ambientLight intensity={1.5}/><directionalLight castShadow position={[-5,9,7]} intensity={2.2} shadow-mapSize={[2048,2048]}/>
       <Suspense fallback={null}><ScrollControls pages={7} damping={0.18}><PaperWorld/><PaperStory/></ScrollControls></Suspense>
     </Canvas></div>
     <motion.div className="paper-fixed-note" initial={{ opacity: 0 }} animate={{ opacity: ready ? 1 : 0 }} transition={{ delay: 0.9, duration: 0.8 }}>
