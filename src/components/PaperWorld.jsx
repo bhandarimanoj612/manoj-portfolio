@@ -50,7 +50,7 @@ function FallingLeaves({count=46}){
  const ref=useRef();
  const dummy=useMemo(()=>new THREE.Object3D(),[]);
  const leaves=useMemo(()=>{const r=seededRandom(7);return Array.from({length:count},()=>({x:(r()-.5)*20,y:r()*8,z:4-r()*26,speed:.25+r()*.35,sway:.4+r()*.8,phase:r()*6.28,spin:(r()-.5)*1.6,size:.1+r()*.1}))},[count]);
- useLayoutEffect(()=>{const palette=["#78964c","#a2b994","#e39a70","#d95c65","#eae2d2"].map(c=>new THREE.Color(c));leaves.forEach((_,i)=>ref.current.setColorAt(i,palette[i%palette.length]));ref.current.instanceColor.needsUpdate=true},[leaves]);
+ useLayoutEffect(()=>{const palette=["#78964c","#a2b994","#b4d0a5","#d8dfc8","#eae2d2"].map(c=>new THREE.Color(c));leaves.forEach((_,i)=>ref.current.setColorAt(i,palette[i%palette.length]));ref.current.instanceColor.needsUpdate=true},[leaves]);
  useFrame(({clock})=>{
   const t=prefersReducedMotion?0:clock.elapsedTime;
   leaves.forEach((d,i)=>{
@@ -64,6 +64,43 @@ function FallingLeaves({count=46}){
  });
  return <instancedMesh ref={ref} args={[null,null,count]} frustumCulled={false}><circleGeometry args={[.6,4]}/><meshStandardMaterial side={THREE.DoubleSide} roughness={1} flatShading/></instancedMesh>
 }
+
+// Soft, low-cost fireflies add depth without filling the scene with heavy effects.
+function Fireflies({count=26}){
+ const ref=useRef();
+ const dummy=useMemo(()=>new THREE.Object3D(),[]);
+ const points=useMemo(()=>{
+  const random=seededRandom(42);
+  return Array.from({length:count},()=>({
+   x:(random()-.5)*13,
+   y:.45+random()*3.1,
+   z:-1-random()*21,
+   phase:random()*Math.PI*2,
+   drift:.12+random()*.22
+  }));
+ },[count]);
+ useFrame(({clock})=>{
+  if(!ref.current)return;
+  const time=prefersReducedMotion?0:clock.elapsedTime;
+  points.forEach((point,index)=>{
+   const pulse=.72+Math.sin(time*1.7+point.phase)*.24;
+   dummy.position.set(
+    point.x+Math.sin(time*.35+point.phase)*point.drift,
+    point.y+Math.sin(time*.8+point.phase)*.22,
+    point.z+Math.cos(time*.28+point.phase)*point.drift
+   );
+   dummy.scale.setScalar(pulse);
+   dummy.updateMatrix();
+   ref.current.setMatrixAt(index,dummy.matrix);
+  });
+  ref.current.instanceMatrix.needsUpdate=true;
+ });
+ return <instancedMesh ref={ref} args={[null,null,count]} frustumCulled={false}>
+  <sphereGeometry args={[.045,6,6]}/>
+  <meshBasicMaterial color="#d5f2a5" transparent opacity={.82} toneMapped={false}/>
+ </instancedMesh>;
+}
+
 function MountainPeak({position,scale=1,tone="#315b42"}){return <group position={position} scale={scale}>
  <mesh position={[0,1.05,0]} castShadow receiveShadow><coneGeometry args={[2.25,3.9,6]}/><meshStandardMaterial color={tone} roughness={1} flatShading/></mesh>
  <mesh position={[-1.12,.58,.28]} castShadow receiveShadow><coneGeometry args={[1.45,2.65,6]}/><meshStandardMaterial color="#3b6848" roughness={1} flatShading/></mesh>
@@ -239,7 +276,7 @@ export function PaperWorld(){
 
   {/* Small trail-edge stones make the route read as a footpath rather than a tube. */}
   {Array.from({length:34},(_,i)=>{const u=.035+i*.027,p=path.getPointAt(u),tangent=path.getTangentAt(u),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize(),sign=i%2?1:-1;return <mesh key={i} position={[p.x+side.x*sign*.63,p.y+.045,p.z+side.z*sign*.63]} rotation={[.08,i*.7,.12]} scale={[.15+(i%3)*.035,.075,.12+(i%2)*.025]} castShadow><dodecahedronGeometry args={[1,0]}/><meshStandardMaterial color={i%2?"#786f5c":"#94836a"} roughness={1} flatShading/></mesh>;})}
-  <FallingLeaves/><Sparkles count={70} scale={[14,4,26]} position={[0,2,-8]} size={5} speed={prefersReducedMotion?0:.35} opacity={.9} color="#f2cf91"/>
+  <FallingLeaves/><Fireflies/><Sparkles count={48} scale={[14,4,26]} position={[0,2,-8]} size={5} speed={prefersReducedMotion?0:.35} opacity={.9} color="#f2cf91"/>
   <Cloud position={[-4,4,-3]} scale={1.1}/><Cloud position={[4.5,5,-9]} scale={.8}/><Cloud position={[-3.5,4.5,-16]} scale={1.2}/><Cloud position={[6,3.2,-21]} scale={1.5}/>
   <Float speed={1.1} rotationIntensity={.08} floatIntensity={.16}><mesh position={[-3.4,1.9,-2]}><dodecahedronGeometry args={[.52,0]}/><meshStandardMaterial color="#b89a60" roughness={1} flatShading/></mesh></Float>
   <group ref={traveller}><Traveller dragRef={dragRef}/></group><Hill position={[0,-.7,-24]} scale={[12,2.8,7]} color="#35443a"/>
