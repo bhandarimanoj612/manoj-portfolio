@@ -115,6 +115,7 @@ function ProjectCard({ project, index, isActive }) {
     >
       <div className="project-image-wrap">
         <span className="project-scene-label">{project.scene || "FIELD STUDY"}</span>
+        <div className={`project-diorama project-diorama-${index + 1}`} aria-hidden="true"><span className="diorama-platform"/><span className="diorama-building"/><span className="diorama-prop"/><span className="diorama-glow"/></div>
         <motion.img
           src={project.image}
           alt={`${project.name} project preview`}
