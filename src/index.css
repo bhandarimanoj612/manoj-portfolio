@@ -1085,3 +1085,118 @@ html,body,#root,.paper-app{background-color:#0d1b12}
   .paper-contact-status span{animation:none}
   .paper-guide-card button,.project-image-wrap img,.project-gallery-arrow{transition:none}
 }
+
+
+/* Tiny paper dioramas give each project its own visual world. */
+.project-diorama{
+  --diorama-accent:#b4d0a5;
+  position:absolute;
+  z-index:2;
+  right:8%;
+  bottom:7%;
+  width:116px;
+  height:82px;
+  perspective:260px;
+  pointer-events:none;
+  filter:drop-shadow(0 10px 12px rgba(0,0,0,.24));
+}
+.diorama-platform{
+  position:absolute;
+  left:7px;
+  bottom:3px;
+  width:102px;
+  height:38px;
+  border:1px solid rgba(230,239,218,.24);
+  border-radius:5px;
+  background:linear-gradient(145deg,rgba(133,166,112,.95),rgba(36,78,48,.98));
+  transform:rotateX(58deg) rotateZ(-25deg);
+  box-shadow:inset 0 5px 0 rgba(255,255,255,.13),0 12px 20px rgba(0,0,0,.24);
+}
+.diorama-building{
+  position:absolute;
+  left:42px;
+  bottom:26px;
+  width:38px;
+  height:35px;
+  border:1px solid rgba(245,240,220,.38);
+  border-radius:3px 3px 1px 1px;
+  background:linear-gradient(135deg,#d8d0ad,#8c9c72);
+  transform:skewY(-7deg) rotateY(-12deg);
+  box-shadow:8px 7px 0 rgba(17,39,25,.65),inset 0 0 0 4px rgba(37,69,43,.18);
+}
+.diorama-building:before{
+  content:"";
+  position:absolute;
+  left:-5px;
+  top:-10px;
+  width:46px;
+  height:13px;
+  background:linear-gradient(135deg,#b6c99c,var(--diorama-accent));
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+.diorama-building:after{
+  content:"";
+  position:absolute;
+  left:14px;
+  bottom:0;
+  width:9px;
+  height:17px;
+  background:rgba(32,57,37,.72);
+  border-radius:5px 5px 0 0;
+}
+.diorama-prop{
+  position:absolute;
+  z-index:1;
+  left:20px;
+  bottom:24px;
+  width:18px;
+  height:24px;
+  border-radius:50% 50% 35% 35%;
+  background:linear-gradient(145deg,#d9e6b5,var(--diorama-accent));
+  box-shadow:0 0 15px rgba(180,208,165,.35);
+  transform:rotate(-12deg);
+}
+.diorama-prop:after{
+  content:"";
+  position:absolute;
+  left:7px;
+  top:18px;
+  width:4px;
+  height:16px;
+  background:#8b9e69;
+  transform:rotate(12deg);
+}
+.diorama-glow{
+  position:absolute;
+  right:6px;
+  top:1px;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(221,241,174,.72),rgba(221,241,174,0) 72%);
+}
+.project-diorama-2{--diorama-accent:#c5d6a1}
+.project-diorama-2 .diorama-building{width:26px;height:43px;left:47px;background:linear-gradient(90deg,#718d70,#d4d8b2)}
+.project-diorama-2 .diorama-building:before{height:7px;top:-7px}
+.project-diorama-2 .diorama-building:after{left:5px;width:5px;height:25px;box-shadow:10px 0 rgba(32,57,37,.6)}
+.project-diorama-3{--diorama-accent:#a8c9b0}
+.project-diorama-3 .diorama-building{width:47px;height:29px;left:35px;bottom:29px;background:linear-gradient(145deg,#9bb7a4,#405f50)}
+.project-diorama-3 .diorama-building:before{display:none}
+.project-diorama-3 .diorama-building:after{left:19px;width:9px;height:5px;bottom:-7px;border-radius:0;background:#d4d8b2}
+.project-diorama-4{--diorama-accent:#d1d8a7}
+.project-diorama-4 .diorama-building{background:linear-gradient(145deg,#a9c99d,#496e53);clip-path:polygon(50% 0,100% 100%,0 100%);border:0}
+.project-diorama-4 .diorama-building:before{display:none}
+.project-diorama-4 .diorama-building:after{left:17px;bottom:0;width:5px;height:18px;background:#e2e4c9}
+.project-diorama-5{--diorama-accent:#e2c18a}
+.project-diorama-5 .diorama-building{background:linear-gradient(145deg,#e0c59a,#947c56)}
+.project-diorama-6{--diorama-accent:#b6d1a0}
+.project-diorama-6 .diorama-building{width:48px;height:24px;left:36px;bottom:31px;background:linear-gradient(145deg,#d7dfc0,#6f9070)}
+.project-diorama-6 .diorama-building:before{display:none}
+.project-diorama-6 .diorama-building:after{left:7px;bottom:0;width:8px;height:11px;box-shadow:24px 0 rgba(32,57,37,.72)}
+
+@media(max-width:760px){
+  .project-diorama{right:5%;bottom:5%;transform:scale(.78);transform-origin:bottom right}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-diorama{filter:none}
+}
