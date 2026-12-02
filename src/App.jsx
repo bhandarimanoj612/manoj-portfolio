@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ScrollControls } from "@react-three/drei";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PaperWorld } from "./components/PaperWorld";
 import { PaperStory } from "./components/PaperStory";
 import { Loader } from "./components/Loader";
@@ -49,6 +49,82 @@ function PaperCursor() {
   );
 }
 
+
+function AmbientSound() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef(null);
+  const fadeTimerRef = useRef(null);
+  const playingRef = useRef(false);
+
+  const fadeTo = (target, onComplete) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (fadeTimerRef.current) window.clearInterval(fadeTimerRef.current);
+    const step = 0.035;
+    fadeTimerRef.current = window.setInterval(() => {
+      const next = audio.volume + (target > audio.volume ? step : -step);
+      const reached = target > audio.volume ? next >= target : next <= target;
+      audio.volume = reached ? target : Math.max(0, Math.min(1, next));
+      if (reached) {
+        window.clearInterval(fadeTimerRef.current);
+        fadeTimerRef.current = null;
+        onComplete?.();
+      }
+    }, 45);
+  };
+
+  const startTrack = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    try {
+      audio.loop = true;
+      audio.volume = 0;
+      await audio.play();
+      playingRef.current = true;
+      setIsPlaying(true);
+      fadeTo(0.28);
+    } catch {
+      // Autoplay with sound may be blocked; the visitor can use the sound control.
+      playingRef.current = false;
+      setIsPlaying(false);
+    }
+  };
+
+  const stopTrack = () => {
+    const audio = audioRef.current;
+    playingRef.current = false;
+    setIsPlaying(false);
+    fadeTo(0, () => audio?.pause());
+  };
+
+  const toggle = () => {
+    if (playingRef.current) stopTrack();
+    else startTrack();
+  };
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    // Attempt autoplay once only. Other page interactions never restart stopped audio.
+    startTrack();
+    return () => {
+      if (fadeTimerRef.current) window.clearInterval(fadeTimerRef.current);
+      audio?.pause();
+    };
+  }, []);
+
+  return (
+    <>
+      <audio ref={audioRef} src="https://raw.githubusercontent.com/bhandarimanoj612/ManojBhandariPortfolio/portfolio/clean-codebase/public/audio/jungle.mp3" preload="auto" autoPlay loop playsInline />
+      <button className={`paper-sound-toggle${isPlaying ? " is-on" : ""}`} type="button" onClick={toggle}
+        aria-pressed={isPlaying} aria-label={isPlaying ? "Turn safari music off" : "Turn safari music on"}
+        title={isPlaying ? "Turn safari music off" : "Turn safari music on"}>
+        <span className="paper-sound-bars" aria-hidden="true"><i/><i/><i/><i/></span>
+        <span>{isPlaying ? "SAFARI SOUND ON" : "SOUND OFF"}</span>
+      </button>
+    </>
+  );
+}
+
 export default function App() {
   const ready = useBridge(scrollBridge.getReady);
   const scrolled = useBridge(scrollBridge.getScrolled);
@@ -65,7 +141,7 @@ export default function App() {
       <motion.a className="paper-logo" href="#home" whileHover={{ scale: 1.08, rotate: -3 }} whileTap={{ scale: 0.95 }}>
         MB<span>✳</span>
       </motion.a>
-      <div className="paper-nav-meta"><span>INDEPENDENT DEVELOPER</span><i/><span>SCOTLAND · UK</span></div>
+      <div className="paper-nav-meta"><span>INDEPENDENT DEVELOPER</span><i/><span>SCOTLAND · UK</span></div>\n      <div className="paper-nav-actions"><AmbientSound/>
       <Magnetic>
         <motion.a
           className="paper-contact"
