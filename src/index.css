@@ -839,3 +839,15 @@
 
 /* Keep the projects subtitle legible when it overlaps the bright forest */
 .paper-work-heading>p{color:#d0d5ca;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+
+/* Ambient jungle audio control */
+.paper-nav-actions{display:flex;align-items:center;gap:14px}
+.paper-sound-toggle{display:inline-flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid rgba(184,208,168,.3);border-radius:2px;background:rgba(23,28,26,.35);color:#c5cbbd;font:8px var(--mono);letter-spacing:.09em;white-space:nowrap;cursor:pointer;transition:color .25s ease,border-color .25s ease,background .25s ease}
+.paper-sound-toggle:hover,.paper-sound-toggle.is-on{color:#e7e2d5;border-color:rgba(184,208,168,.72);background:rgba(162,185,148,.1)}
+.paper-sound-bars{height:13px;display:flex;align-items:center;gap:2px}
+.paper-sound-bars i{display:block;width:2px;height:4px;background:var(--orange);border-radius:2px}
+.paper-sound-toggle.is-on .paper-sound-bars i{animation:safari-wave .75s ease-in-out infinite alternate}
+.paper-sound-bars i:nth-child(2){animation-delay:.15s}.paper-sound-bars i:nth-child(3){animation-delay:.3s}.paper-sound-bars i:nth-child(4){animation-delay:.45s}
+@keyframes safari-wave{from{height:3px}to{height:13px}}
+@media(max-width:760px){.paper-nav-actions{gap:8px}.paper-sound-toggle{padding:9px 8px;font-size:7px;gap:6px}}
+@media(prefers-reduced-motion:reduce){.paper-sound-toggle.is-on .paper-sound-bars i{animation:none;height:7px}}
