@@ -128,7 +128,8 @@ function AmbientSound() {
 export default function App() {
   const ready = useBridge(scrollBridge.getReady);
   const scrolled = useBridge(scrollBridge.getScrolled);
-  return <main className="paper-app">\n    <a className="paper-skip-link" href="#work" onClick={(event) => { event.preventDefault(); scrollBridge.goTo(3); }}>Skip to projects</a>
+  return <main className="paper-app">
+    <a className="paper-skip-link" href="#work" onClick={(event) => { event.preventDefault(); scrollBridge.goTo(3); }}>Skip to projects</a>
     <Loader/>
     <PaperCursor/>
     <ChapterNav/>
