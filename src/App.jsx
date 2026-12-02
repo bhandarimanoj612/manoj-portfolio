@@ -128,7 +128,7 @@ function AmbientSound() {
 export default function App() {
   const ready = useBridge(scrollBridge.getReady);
   const scrolled = useBridge(scrollBridge.getScrolled);
-  return <main className="paper-app">
+  return <main className="paper-app">\n    <a className="paper-skip-link" href="#work" onClick={(event) => { event.preventDefault(); scrollBridge.goTo(3); }}>Skip to projects</a>
     <Loader/>
     <PaperCursor/>
     <ChapterNav/>
@@ -138,7 +138,7 @@ export default function App() {
       animate={ready ? { y: 0, opacity: 1 } : { y: -28, opacity: 0 }}
       transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
     >
-      <motion.a className="paper-logo" href="#home" whileHover={{ scale: 1.08, rotate: -3 }} whileTap={{ scale: 0.95 }}>
+      <motion.a className="paper-logo" href="#home" aria-label="Manoj Bhandari home" whileHover={{ scale: 1.08, rotate: -3 }} whileTap={{ scale: 0.95 }}>
         MB<span>✳</span>
       </motion.a>
       <div className="paper-nav-meta"><span>INDEPENDENT DEVELOPER</span><i/><span>SCOTLAND · UK</span></div>
@@ -155,7 +155,7 @@ export default function App() {
       </Magnetic>
       </div>
     </motion.header>
-    <div className="paper-scene"><Canvas shadows dpr={[1,1.6]} camera={{position:[0,4.6,13],fov:38}} gl={{antialias:true,alpha:false}}>
+    <div className="paper-scene" aria-label="Interactive paper forest scene"><Canvas shadows dpr={[1,1.45]} camera={{position:[0,4.6,13],fov:38}} gl={{antialias:true,alpha:false}}>
       <color attach="background" args={["#0d1b12"]}/><fog attach="fog" args={["#0d1b12",30,78]}/><ambientLight intensity={1.5}/><directionalLight castShadow position={[-5,9,7]} intensity={2.2} shadow-mapSize={[2048,2048]}/>
       <Suspense fallback={null}><ScrollControls pages={7} damping={0.18}><PaperWorld/><PaperStory/></ScrollControls></Suspense>
     </Canvas></div>
