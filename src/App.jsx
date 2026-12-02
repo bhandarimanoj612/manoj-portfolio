@@ -141,7 +141,8 @@ export default function App() {
       <motion.a className="paper-logo" href="#home" whileHover={{ scale: 1.08, rotate: -3 }} whileTap={{ scale: 0.95 }}>
         MB<span>✳</span>
       </motion.a>
-      <div className="paper-nav-meta"><span>INDEPENDENT DEVELOPER</span><i/><span>SCOTLAND · UK</span></div>\n      <div className="paper-nav-actions"><AmbientSound/>
+      <div className="paper-nav-meta"><span>INDEPENDENT DEVELOPER</span><i/><span>SCOTLAND · UK</span></div>
+      <div className="paper-nav-actions"><AmbientSound/>
       <Magnetic>
         <motion.a
           className="paper-contact"
@@ -152,6 +153,7 @@ export default function App() {
           LET'S TALK <span>↗</span>
         </motion.a>
       </Magnetic>
+      </div>
     </motion.header>
     <div className="paper-scene"><Canvas shadows dpr={[1,1.6]} camera={{position:[0,4.6,13],fov:38}} gl={{antialias:true,alpha:false}}>
       <color attach="background" args={["#171c1a"]}/><fog attach="fog" args={["#171c1a",30,78]}/><ambientLight intensity={1.5}/><directionalLight castShadow position={[-5,9,7]} intensity={2.2} shadow-mapSize={[2048,2048]}/>
