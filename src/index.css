@@ -851,3 +851,8 @@
 @keyframes safari-wave{from{height:3px}to{height:13px}}
 @media(max-width:760px){.paper-nav-actions{gap:8px}.paper-sound-toggle{padding:9px 8px;font-size:7px;gap:6px}}
 @media(prefers-reduced-motion:reduce){.paper-sound-toggle.is-on .paper-sound-bars i{animation:none;height:7px}}
+
+
+/* Green loading-screen accent theme */
+.paper-loader .loader-star{color:var(--green);text-shadow:0 0 24px rgba(162,185,148,.4)}
+.paper-loader .loader-bar span{background:var(--green)}
