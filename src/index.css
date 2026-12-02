@@ -868,3 +868,220 @@ html,body,#root,.paper-app{background-color:#0d1b12}
 .paper-hero .paper-chapter-inner,.paper-contact-chapter .paper-chapter-inner,.paper-skills .paper-chapter-inner{background:linear-gradient(135deg,rgba(13,27,18,.78),rgba(25,48,33,.62))!important}
 .paper-note,.project-paper{background:linear-gradient(145deg,rgba(27,52,34,.9),rgba(19,42,26,.86))!important}
 .paper-overline,.paper-hero-actions a:hover,.paper-big-link:hover,.paper-project-links a:hover{color:#b4d0a5}
+
+
+/* ───────── Immersive portfolio refinement ───────── */
+
+/* A small guide prompt makes the character-led world easier to understand. */
+.paper-guide-card{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:min(460px,100%);
+  margin-top:22px;
+  padding:13px 14px;
+  border:1px solid rgba(180,208,165,.24);
+  border-radius:3px;
+  background:linear-gradient(110deg,rgba(12,31,19,.82),rgba(28,55,36,.68));
+  box-shadow:0 12px 30px rgba(0,0,0,.16);
+  backdrop-filter:blur(12px);
+}
+.paper-guide-flag{
+  display:grid;
+  place-items:center;
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  border:1px solid rgba(180,208,165,.24);
+  border-radius:50%;
+  background:rgba(180,208,165,.08);
+  font-size:19px;
+}
+.paper-guide-card>div{min-width:0;flex:1}
+.paper-guide-card small{
+  display:block;
+  margin-bottom:4px;
+  color:var(--green);
+  font:8px var(--mono);
+  letter-spacing:.16em;
+}
+.paper-guide-card p{
+  margin:0;
+  color:#e0e8d9;
+  font-size:11px;
+  line-height:1.55;
+}
+.paper-guide-card button{
+  display:grid;
+  place-items:center;
+  flex:0 0 30px;
+  width:30px;
+  height:30px;
+  border:1px solid rgba(180,208,165,.32);
+  border-radius:50%;
+  background:transparent;
+  color:#dce9d1;
+  font-size:17px;
+  cursor:pointer;
+  transition:transform .3s ease,background .3s ease,border-color .3s ease;
+}
+.paper-guide-card button:hover{
+  transform:rotate(90deg);
+  border-color:var(--green);
+  background:rgba(180,208,165,.12);
+}
+
+/* Compact experience timeline inside the paper note. */
+.paper-journey{
+  position:relative;
+  display:grid;
+  gap:13px;
+  margin:25px 0 4px;
+  padding-left:16px;
+  border-left:1px solid rgba(111,155,112,.55);
+}
+.paper-journey>div{
+  position:relative;
+  display:grid;
+  grid-template-columns:86px minmax(0,1fr);
+  column-gap:12px;
+  row-gap:3px;
+}
+.paper-journey>div:before{
+  content:"";
+  position:absolute;
+  top:4px;
+  left:-20px;
+  width:7px;
+  height:7px;
+  border:1px solid #b4d0a5;
+  border-radius:50%;
+  background:#193021;
+  box-shadow:0 0 12px rgba(180,208,165,.25);
+}
+.paper-journey span{
+  grid-row:span 2;
+  color:#6f956f;
+  font:8px var(--mono);
+  letter-spacing:.04em;
+}
+.paper-journey b{
+  color:#e4e9df;
+  font-size:10px;
+  font-weight:600;
+  line-height:1.4;
+}
+.paper-journey small{
+  color:#a6b5a1;
+  font-size:9px;
+  line-height:1.4;
+}
+
+/* Project cards read like little destinations in the same paper world. */
+.project-image-wrap{isolation:isolate;overflow:hidden}
+.project-image-wrap:after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,22,13,.28),transparent 40%,rgba(8,22,13,.16));
+}
+.project-image-wrap img{transition:transform .7s cubic-bezier(.2,.75,.25,1),filter .5s ease}
+.project-paper:hover .project-image-wrap img{filter:saturate(1.12) contrast(1.03)}
+.project-scene-label{
+  position:absolute;
+  z-index:2;
+  top:12px;
+  right:12px;
+  padding:7px 9px;
+  border:1px solid rgba(231,238,222,.35);
+  background:rgba(11,27,17,.72);
+  color:#e2eadb;
+  font:7px var(--mono);
+  letter-spacing:.14em;
+  backdrop-filter:blur(8px);
+}
+.project-paper{border:1px solid rgba(180,208,165,.18);transition:border-color .35s ease,box-shadow .35s ease}
+.project-paper:hover{border-color:rgba(180,208,165,.52)}
+.project-gallery-arrow{
+  border:1px solid rgba(180,208,165,.34);
+  background:rgba(15,34,21,.72);
+  color:#dce9d1;
+  transition:transform .25s ease,background .25s ease,border-color .25s ease;
+}
+.project-gallery-arrow:hover{
+  transform:translateY(-2px);
+  border-color:var(--green);
+  background:rgba(111,155,112,.2);
+}
+.project-gallery-arrow:focus-visible,
+.paper-guide-card button:focus-visible,
+.paper-nav a:focus-visible,
+.paper-project-links a:focus-visible,
+.paper-socials a:focus-visible,
+.paper-hero-actions a:focus-visible,
+.paper-big-link:focus-visible{
+  outline:2px solid #b4d0a5;
+  outline-offset:4px;
+}
+
+/* A clear availability marker at the end of the journey. */
+.paper-contact-status{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  margin-top:28px;
+  color:#b4c4ad;
+  font:8px var(--mono);
+  letter-spacing:.13em;
+  text-align:center;
+}
+.paper-contact-status span{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#a8d28d;
+  box-shadow:0 0 0 4px rgba(168,210,141,.1),0 0 14px rgba(168,210,141,.55);
+  animation:availability-pulse 2.4s ease-in-out infinite;
+}
+@keyframes availability-pulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(168,210,141,.1),0 0 14px rgba(168,210,141,.45)}
+  50%{box-shadow:0 0 0 7px rgba(168,210,141,.04),0 0 20px rgba(168,210,141,.7)}
+}
+
+/* Keyboard users can bypass the immersive introduction. */
+.paper-skip-link{
+  position:fixed;
+  z-index:3000;
+  top:10px;
+  left:10px;
+  padding:11px 15px;
+  transform:translateY(-160%);
+  border:1px solid rgba(180,208,165,.6);
+  background:#193021;
+  color:#f0f3e9;
+  font:10px var(--mono);
+  text-decoration:none;
+  transition:transform .2s ease;
+}
+.paper-skip-link:focus{transform:translateY(0)}
+::selection{background:rgba(180,208,165,.35);color:#f5f5ed}
+
+@media(max-width:760px){
+  .paper-guide-card{gap:9px;margin-top:17px;padding:10px}
+  .paper-guide-flag{flex-basis:32px;width:32px;height:32px;font-size:16px}
+  .paper-guide-card p{font-size:10px}
+  .paper-journey{gap:11px;margin-top:20px}
+  .paper-journey>div{grid-template-columns:76px minmax(0,1fr);column-gap:8px}
+  .paper-journey span{font-size:7px}
+  .paper-journey b{font-size:9px}
+  .paper-journey small{font-size:8px}
+  .project-scene-label{top:8px;right:8px;padding:6px 7px;font-size:6px}
+  .paper-contact-status{max-width:280px;margin:22px auto 0;font-size:7px;line-height:1.6}
+}
+@media(prefers-reduced-motion:reduce){
+  .paper-contact-status span{animation:none}
+  .paper-guide-card button,.project-image-wrap img,.project-gallery-arrow{transition:none}
+}
