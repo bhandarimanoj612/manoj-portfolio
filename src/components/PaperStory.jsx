@@ -61,7 +61,7 @@ function Chapter({ index, label, children, className = "", gate = false }) {
     ? { animate: ready ? "visible" : "hidden" }
     : { whileInView: "visible", viewport: { once: true, amount: 0.18 } };
   return (
-    <section className={`paper-chapter ${className}`}>
+    <section id={index === 1 ? "home" : index === 4 ? "work" : undefined} className={`paper-chapter ${className}`}>
       <motion.div
         className="paper-chapter-inner"
         variants={stagger}
@@ -114,6 +114,7 @@ function ProjectCard({ project, index, isActive }) {
       whileTap={{ scale: 0.99 }}
     >
       <div className="project-image-wrap">
+        <span className="project-scene-label">{project.scene || "FIELD STUDY"}</span>
         <motion.img
           src={project.image}
           alt={`${project.name} project preview`}
@@ -164,6 +165,12 @@ export function PaperStory() {
   const reduce = useReducedMotion();
   const projectGallery = useRef(null);
   const [activeProject, setActiveProject] = useState(0);
+  const [guideMessage, setGuideMessage] = useState(0);
+  const guideMessages = [
+    "Namaste! Welcome to my little world. Let me show you what I've been building.",
+    "Follow the trail to explore my skills, projects and developer journey.",
+    "You can also interact with the forest — try hovering over or clicking the trees."
+  ];
 
   const moveProject = (direction) => {
     const nextIndex = (activeProject + direction + projects.length) % projects.length;
@@ -237,6 +244,11 @@ export function PaperStory() {
             <motion.p className="paper-intro" variants={reveal}>
               I build web and mobile applications, from clean, intuitive interfaces to the APIs and databases behind them. I enjoy solving practical problems and turning ideas into reliable products.
             </motion.p>
+            <motion.div className="paper-guide-card" variants={reveal}>
+              <span className="paper-guide-flag" aria-hidden="true">🇳🇵</span>
+              <div><small>YOUR FOREST GUIDE</small><p>{guideMessages[guideMessage]}</p></div>
+              <button type="button" onClick={() => setGuideMessage((current) => (current + 1) % guideMessages.length)} aria-label="Show next guide tip">↻</button>
+            </motion.div>
             <motion.div className="paper-hero-actions" variants={reveal}>
               <Magnetic><a href="#work" onClick={(e) => { e.preventDefault(); scrollBridge.goTo(3); }}>FOLLOW THE PATH <span>↓</span></a></Magnetic>
               <Magnetic><a href="mailto:bhandarimanoj612@gmail.com">SAY HELLO ↗</a></Magnetic>
@@ -250,6 +262,11 @@ export function PaperStory() {
               <p className="paper-overline">THE PERSON BEHIND THE PIXELS</p>
               <h2>Curious by nature.<br/><em>Builder</em> by choice.</h2>
               <p>Based in Scotland, with a Master's in Information Technology with Web Development from the University of the West of Scotland. I enjoy working across the stack — shaping interfaces, building APIs and connecting the pieces into products people can use.</p>
+              <div className="paper-journey" aria-label="Education and experience">
+                <div><span>2025—2026</span><b>MSc Information Technology · Web Development</b><small>University of the West of Scotland</small></div>
+                <div><span>2024—2025</span><b>Frontend Developer</b><small>Sitoula Tech Solution · Nepal</small></div>
+                <div><span>2023</span><b>Frontend Developer Intern</b><small>PL Multimedia · Nepal</small></div>
+              </div>
               <div className="paper-signature">Manoj Bhandari</div>
             </motion.div>
             <div className="paper-side-label">A JOURNEY FROM NEPAL TO THE UK · ALWAYS LEARNING</div>
@@ -283,7 +300,7 @@ export function PaperStory() {
                 <motion.p className="paper-overline" variants={floatIn}>SELECTED WORK / 2023—2026</motion.p>
                 <motion.h2 variants={reveal}>Little ideas.<br/><em>Real projects.</em></motion.h2>
               </motion.div>
-              <motion.p variants={floatIn}>Academic experiments, professional contributions and products built to solve real problems.</motion.p>
+              <motion.p variants={floatIn}>A collection of products, experiments and real-world development work. Select a project to explore its story, tools and code.</motion.p>
             </motion.div>
             <div className="project-gallery-shell">
               <button className="project-gallery-arrow" type="button" onClick={() => moveProject(-1)} aria-label="Previous project">←</button>
@@ -315,7 +332,7 @@ export function PaperStory() {
               <motion.h2 variants={reveal}>Have a good<br/><em>idea?</em></motion.h2>
             </motion.div>
             <motion.p className="paper-intro" variants={reveal}>
-              I'm open to software development opportunities, collaborations and conversations about building useful things.
+              I'm open to junior software development opportunities, collaborations and conversations about building useful things.
             </motion.p>
             <motion.div variants={reveal}>
               <Magnetic strength={0.2}><a className="paper-big-link" href="mailto:bhandarimanoj612@gmail.com">LET'S MAKE SOMETHING ↗</a></Magnetic>
@@ -325,6 +342,7 @@ export function PaperStory() {
               <a href="https://linkedin.com/in/manoj-bhandari-532864276/" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
               <a href="https://manojbhandari.vercel.app/" target="_blank" rel="noreferrer">CURRENT PORTFOLIO ↗</a>
             </motion.div>
+            <div className="paper-contact-status"><span /> OPEN TO SOFTWARE DEVELOPMENT OPPORTUNITIES · UK</div>
             <small className="paper-copyright">MADE WITH CURIOSITY · MANOJ BHANDARI · 2026</small>
           </Chapter>
         </div>
