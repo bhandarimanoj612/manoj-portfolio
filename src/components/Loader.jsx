@@ -62,6 +62,7 @@ export function Loader() {
           }}
         >
           <div className="paper-loader-inner">
+            
             <motion.div
               className="loader-star"
               aria-hidden="true"
@@ -73,10 +74,13 @@ export function Loader() {
             <div className="loader-name">
               <span>Manoj</span> Bhandari
             </div>
-            <div className="loader-sub">FOLDING THE PAPER WORLD</div>
+    
+            <div className="loader-sub">  BUILDING THE LITTLE WORLD</div>
             <div className="loader-bar" aria-hidden="true">
               <span style={{ transform: `scaleX(${progress / 100})` }} />
             </div>
+                    <div className="paper-nav-meta"><span>FULL STACK DEVELOPER</span></div>
+      
             <div className="loader-count" aria-hidden="true">
               {String(progress).padStart(3, "0")}
             </div>
