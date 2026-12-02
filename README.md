@@ -46,3 +46,4 @@ yarn build
 - `src/data/portfolio.js` — skills and featured project content.
 - `src/index.css` — portfolio styling and responsive layouts.
 - `public/images/` — project cover artwork.
+# manoj-portfolio
